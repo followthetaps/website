@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Follow the Taps: heart rate training for Apple Watch</title>
-<meta name="description" content="Tap to start. Follow the taps. A one-button heart rate app for Apple Watch, coming soon.">
+<meta name="description" content="Tap to start. Follow the taps. See your heart rate zone at a glance on Apple Watch. Coming soon.">
 <meta property="og:title" content="Follow the Taps">
-<meta property="og:description" content="Tap to start. Follow the taps. A one-button heart rate app for Apple Watch, coming soon.">
+<meta property="og:description" content="Tap to start. Follow the taps. See your heart rate zone at a glance on Apple Watch. Coming soon.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://followthetaps.com/">
 <link rel="canonical" href="https://followthetaps.com/">
@@ -40,15 +40,34 @@ h1{font-size:clamp(3.25rem,8.4vw,8.5rem);line-height:.94;letter-spacing:-.045em;
 .small{margin-top:.5em;font-size:clamp(1rem,1.7vw,1.5rem);font-weight:500;min-height:1em}
 .note{margin-top:.75rem;text-align:center;font-size:1rem}
 
+.glance{background:var(--ink);color:var(--paper);padding:clamp(4rem,9vw,8rem) var(--gutter)}
+.watches{margin-top:clamp(2.5rem,6vw,5rem);display:grid;grid-template-columns:repeat(3,minmax(0,18rem));gap:clamp(1.25rem,4vw,4rem);justify-content:start}
+.watch{container-type:inline-size;color:var(--ink)}
+.face{aspect-ratio:41/49;border-radius:23cqw;padding:9cqw 11cqw 0;display:flex;flex-direction:column;align-items:center;line-height:1}
+.w1 .face{background:var(--under)}.w2 .face{background:var(--in)}.w3 .face{background:var(--over)}
+.t{font-size:9.5cqw;font-weight:700}
+.n{font-size:43cqw;font-weight:700;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin:3cqw 0 5cqw}
+.bar{display:flex;width:100%;gap:1cqw;align-items:center}
+.bar i{flex:1;height:8cqw;border-radius:1.6cqw;background:var(--ink)}
+.bar .off{opacity:.2}
+.bar b{width:8cqw;height:8cqw;border-radius:50%;border:1cqw solid var(--ink);margin-left:1cqw}
+.ends{display:flex;justify-content:space-between;width:100%;margin-top:3cqw;font-size:7.5cqw;font-weight:600}
+.c{margin-top:3.5cqw;font-size:6.8cqw;font-weight:600;font-variant-numeric:tabular-nums}
+.feel{background:var(--paper)}
+.feel h2{padding:clamp(3.5rem,7vw,6rem) var(--gutter) clamp(2rem,4vw,3.5rem)}
+.feel h2{max-width:none;padding-bottom:0}
+.feel .about{padding:0 var(--gutter) clamp(2rem,4vw,3.5rem);max-width:calc(56ch + 2*var(--gutter));margin-top:1.25rem}
+
 .signals{list-style:none;padding:0}
 .signals li{padding:clamp(1.5rem,3.4vw,3rem) var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.25rem var(--gutter);align-items:baseline}
 .signals strong{font-size:clamp(2rem,5vw,4.5rem);line-height:1;letter-spacing:-.035em;font-weight:700}
+.signals span,.soon,.about{text-wrap:pretty}
 .signals span{font-size:clamp(1.125rem,1.7vw,1.5rem);max-width:30ch}
 .s1{background:var(--under)}.s2{background:var(--in)}.s3{background:var(--over)}
 
 .end{background:var(--ink);color:var(--paper);padding:clamp(4rem,10vw,9rem) var(--gutter) 2.5rem}
 .end :focus-visible{outline-color:var(--paper)}
-h2{font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.03em;font-weight:600;max-width:20ch}
+h2{font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.03em;font-weight:600;max-width:20ch;text-wrap:balance}
 .about{margin-top:1.75rem;max-width:56ch}
 .contact{margin-top:1.25rem;overflow-wrap:anywhere}
 .contact a{font-weight:600}
@@ -61,6 +80,8 @@ h2{font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.03em;font-
  .dialwrap{width:min(100%,46svh);min-width:15rem;margin:0 auto}
  .big{font-size:clamp(3rem,17vw,5.5rem)}
  .signals li{grid-template-columns:1fr}
+ .watches{grid-template-columns:1fr 1fr;justify-content:stretch}
+ .w2{order:-1;grid-column:1/-1;width:min(100%,17rem);justify-self:center}
 }
 @media (prefers-reduced-motion:reduce){.screen{transition:none}.tap .dot{animation:none}.dial:active svg{transform:none}}
 </style>
@@ -71,7 +92,7 @@ h2{font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.03em;font-
   <div>
     <h1>Follow the Taps</h1>
     <p class="lead">Tap to start. Follow&nbsp;the&nbsp;taps.</p>
-    <p class="soon">A one-button heart rate app for Apple Watch. Coming soon.</p>
+    <p class="soon">See your heart rate zone in one color, or feel it in the taps. Coming soon to Apple Watch.</p>
   </div>
   <div class="dialwrap">
     <button class="dial" id="dial" type="button" aria-describedby="note">
@@ -81,21 +102,35 @@ h2{font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.03em;font-
       </svg>
       <span class="readout"><span class="big" id="big">Start</span><span class="small" id="small"></span></span>
     </button>
-    <p class="note" id="note">Press it to see how a run feels.</p>
+    <p class="note" id="note">Press it to see a run, zone by zone.</p>
     <p id="say" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
   </div>
 </section>
 
+<section class="glance">
+  <h2>Know your zone at a glance.</h2>
+  <p class="about">One big number on one big color, made to be read mid-stride. The bar fills as you get closer to the next zone.</p>
+  <div class="watches">
+    <div class="watch w1" role="img" aria-label="Watch screen, yellow: warm-up, 118 beats per minute"><div class="face"><span class="t">Warm-up</span><span class="n">118</span><span class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=off></i><i class=off></i><i class=off></i><b style="background:var(--in)"></b></span><span class="ends"><span>100</span><span>125</span></span><span class="c">4:10</span></div></div>
+    <div class="watch w2" role="img" aria-label="Watch screen, green: in zone, 142 beats per minute"><div class="face"><span class="t">In zone</span><span class="n">142</span><span class="bar"><i></i><i></i><i></i><i></i><i></i><i class=off></i><i class=off></i><i class=off></i><i class=off></i><i class=off></i><b style="background:var(--over)"></b></span><span class="ends"><span>125</span><span>155</span></span><span class="c">12:36</span></div></div>
+    <div class="watch w3" role="img" aria-label="Watch screen, coral: above zone, 163 beats per minute"><div class="face"><span class="t">Above zone</span><span class="n">163</span><span class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ends"><span>Top 155</span><span></span></span><span class="c">18:02</span></div></div>
+  </div>
+</section>
+
+<section class="feel">
+<h2>Or without looking at all.</h2>
+<p class="about">The same zones, tapped on your wrist. Count the taps and you know what to do.</p>
 <ul class="signals">
   <li class="s1"><strong>One tap</strong><span>You're under your zone. Push a little harder.</span></li>
   <li class="s2"><strong>Two taps</strong><span>You're in your zone. Hold it there.</span></li>
   <li class="s3"><strong>Three taps</strong><span>You're over your zone. Ease off.</span></li>
 </ul>
+</section>
 </main>
 
 <footer class="end">
-  <h2>Know your zone at a glance. Or without looking at all.</h2>
-  <p class="about">The whole screen turns the color of your zone, and your watch taps your wrist to tell you what to do. Run at a steady effort, or run intervals that wait until your heart rate has come back down.</p>
+  <h2>One button. One glance. Go.</h2>
+  <p class="about">Run at a steady effort, or run intervals that wait until your heart rate has come back down. Either way, the app tells you what to do next.</p>
   <p class="contact">Questions? Write to <a href="mailto:support@followthetaps.com">support@followthetaps.com</a></p>
   <p class="fine">Follow the Taps is a training aid, not a medical device. This page uses no cookies or tracking. Apple Watch is a trademark of Apple Inc.</p>
 </footer>
@@ -104,7 +139,7 @@ h2{font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.03em;font-
 (function(){
   var screen=document.getElementById('screen'),dial=document.getElementById('dial'),big=document.getElementById('big'),small=document.getElementById('small'),note=document.getElementById('note'),say=document.getElementById('say');
   var run=[104,109,115,120,126,133,139,145,150,154,159,164,168,165,160,154,148,143,140];
-  var zones={under:{taps:1,word:'Push',tell:'One tap: push'},in:{taps:2,word:'Hold',tell:'Two taps: hold'},over:{taps:3,word:'Ease off',tell:'Three taps: ease off'}};
+  var zones={under:{taps:1,word:'Warm-up',tell:'One tap: push'},in:{taps:2,word:'In zone',tell:'Two taps: hold'},over:{taps:3,word:'Above zone',tell:'Three taps: ease off'}};
   var timer=null,taps=[],zone='';
   function tapOnce(){dial.classList.remove('tap');void dial.offsetWidth;dial.classList.add('tap')}
   function clearTaps(){taps.forEach(clearTimeout);taps=[];dial.classList.remove('tap')}
