@@ -20,14 +20,17 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:Lexend,system-ui,sans-serif;color:var(--ink);background:var(--ink);font-size:1.125rem;line-height:1.5;overflow-x:clip}
 /* giant display words are already sized to the screen: only body text grows with the reader's text-size setting */
-h1,.finish,.finish *,.verb,.big,.face,.face *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+h1,h1 *,.finish,.finish *,.verb,.big,.face,.face *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
 a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:4px solid var(--ink);outline-offset:6px}
 
 .screen{min-height:100vh;min-height:100svh;padding:min(var(--gutter),5svh) var(--gutter) 1.5rem;background:var(--zone);transition:background-color .3s;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(44vw,60svh));grid-template-rows:1fr auto;gap:var(--gutter);align-items:center}
 .screen[data-zone=under]{--zone:var(--under)}
 .screen[data-zone=over]{--zone:var(--over)}
-h1{text-wrap:balance;--fs:clamp(3.25rem,min(24svh,calc((84vw - min(44vw,60svh))/4.35)),14rem);font-size:var(--fs);line-height:.94;letter-spacing:-.05em;font-weight:900;transform:skewX(-9deg);transform-origin:0 60%}
+h1{text-wrap:balance;--fs:clamp(3.25rem,min(24svh,calc((84vw - min(44vw,60svh))/4.35)),14rem);font-size:var(--fs);line-height:.94;letter-spacing:-.05em;font-weight:900}
+/* each line leans from its own left edge, so both start at the margin */
+h1{margin-left:-.08em}
+h1>span{display:inline-block;transform:skewX(-9deg);transform-origin:0 82%}
 .lead{text-wrap:balance;margin-top:1.6em;font-size:clamp(1.25rem,1.9vw,1.75rem);line-height:1.35;font-weight:500;max-width:24ch}
 .soon{margin-top:.9em;max-width:34ch}
 
@@ -49,7 +52,7 @@ h1{text-wrap:balance;--fs:clamp(3.25rem,min(24svh,calc((84vw - min(44vw,60svh))/
 .big{--fs:19cqw;font-size:var(--fs);font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .small{margin-top:.5em;font-size:max(1rem,4.6cqw);font-weight:500}
 .cue{grid-column:1/-1;justify-self:center;display:inline-flex;flex-direction:column;align-items:center;gap:.6rem;font-weight:600;text-decoration:none;padding:.5rem 1rem}
-.cue:hover{text-decoration:underline}
+@media (hover:hover){.cue:hover{text-decoration:underline}}
 .cue svg{width:1.75rem;height:auto;animation:nudge 1.4s ease-in-out 1s 4}
 @keyframes nudge{50%{transform:translateY(.45rem)}}
 .note{text-wrap:balance;position:relative;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 2.5rem);margin-top:.75rem;text-align:center;font-size:1rem}
@@ -105,7 +108,7 @@ h1{text-wrap:balance;--fs:clamp(3.25rem,min(24svh,calc((84vw - min(44vw,60svh))/
 @keyframes hit{25%{transform:scale(1.28);background:var(--paper)}}
 @keyframes ring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
 .feel .cue{position:relative;align-self:stretch;background:var(--over);padding:0 0 1.5rem}
-.end{overflow:hidden;position:relative;background:var(--ink);color:var(--paper);padding:clamp(3rem,9svh,7rem) var(--gutter) 2rem;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start}
+.end{overflow:hidden;position:relative;background:var(--ink);color:var(--paper);padding:clamp(3rem,9svh,7rem) var(--gutter) 2rem;min-height:100vh;min-height:100lvh;display:flex;flex-direction:column;justify-content:flex-start}
 .end :focus-visible{outline-color:var(--paper)}
 h2{font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.03em;font-weight:600;max-width:20ch;text-wrap:balance}
 .about{margin-top:1.75rem;max-width:56ch}
@@ -200,6 +203,8 @@ h2{font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.03em;font-
  .glance .about{margin-top:1rem}
  .about,.zones{font-size:clamp(1.25rem,2.5vw,1.6rem)}
 }
+.end{min-height:max(100lvh,var(--tall,0px))}
+@media (hover:none){.cue,.cue:hover,.cue:active{text-decoration:none!important}}
 @media (prefers-reduced-motion:reduce){.invite *,.invite::after{animation:none!important}.screen,.face,.zones li,.zones b,.bar i{transition:none}.tap .dot,.cue svg,.dots .hit,.finish *{animation:none!important}.dots .hit,.dots .hit::after{animation:none;background:var(--paper)}html{scroll-behavior:auto}.dial:active svg{transform:none}}
 </style>
 </head>
@@ -207,7 +212,7 @@ h2{font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.03em;font-
 <main>
 <section class="screen" id="screen" data-zone="in">
   <div>
-    <h1>Follow the Taps</h1>
+    <h1><span>Follow</span> <span>the Taps</span></h1>
     <p class="lead">See your zone. Or just feel it.</p>
     <p class="soon">Heart rate training for Apple&nbsp;Watch. Coming&nbsp;soon.</p>
   </div>
@@ -319,6 +324,14 @@ h2{font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.03em;font-
 }
 </script>
 <script>
+/* some phone browsers report the taller screen only after their toolbars shrink: keep the tallest seen */
+{
+  const end=document.getElementById('more');let wide=0,tall=0;
+  const grow=()=>{if(innerWidth!==wide){wide=innerWidth;tall=0}if(innerHeight>tall){tall=innerHeight;end.style.setProperty('--tall',tall+'px')}};
+  grow();addEventListener('resize',grow);
+}
+</script>
+<script>
 /* hold the giant words at their designed size (--fs) when the reader's device enlarges text; reading text still grows */
 {
   const pen=document.createElement('canvas').getContext('2d'), M='MMMMMMMMMM';
@@ -347,7 +360,7 @@ h2{font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.03em;font-
     box.remove();txt.remove();
     if(scale>1.03)e.style.fontSize=size/scale+'px';
   }};
-  const fit=()=>{hold('h1,.verb,.finish');room('screen','.dialwrap',140);room('zone','.live',130);hold('.big,.face .t,.face .n,.face .ends,.face .ends span,.face .c')};
+  const fit=()=>{hold('h1,h1>span,.verb,.finish');room('screen','.dialwrap',140);room('zone','.live',130);hold('.big,.face .t,.face .n,.face .ends,.face .ends span,.face .c')};
   document.fonts?.ready.then(fit);addEventListener('load',()=>{fit();setTimeout(fit,400);setTimeout(fit,1500)});
   let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120)});
 }
